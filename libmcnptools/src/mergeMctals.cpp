@@ -25,10 +25,11 @@ Mctal mergeMctals(const std::string& name, const std::vector<std::string> mctal_
   Mctal base(mctal_names.at(0));
 
   std::vector<Mctal> mctals;
+  mctals.reserve(mctal_names.size() - 1);
   for(unsigned int m=1; m<mctal_names.size(); m++) {
     if( verbosity > 1 )
       std::cerr << "Indexing MCTAL file \'" << mctal_names.at(m) << "\'" << std::endl;
-    mctals.push_back(Mctal(mctal_names.at(m)));
+    mctals.emplace_back(mctal_names.at(m));
   }
 
   const std::vector<int> tallies = base.GetTallyList();
@@ -137,10 +138,11 @@ Mctal parallelMergeMctals(const std::string& name, const std::vector<std::string
     Mctal base(mctal_names.at(lrank));
 
     std::vector<Mctal> mctals;
+    mctals.reserve(mctal_names.size() / size + 1);
     for(size_t m=lrank+size; m<mctal_names.size(); m+=size) {
       if( verbosity > 1 )
         std::cerr << "Task " << lrank << " indexing MCTAL file \'" << mctal_names.at(m) << "\'" << std::endl;
-      mctals.push_back(Mctal(mctal_names.at(m)));
+      mctals.emplace_back(mctal_names.at(m));
     }
 
     // build the total number of histories and random numbers used

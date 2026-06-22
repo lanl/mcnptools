@@ -6,6 +6,7 @@ list(APPEND TEST_SRCS
   MctalKcodeCycles.cpp
   MctalKcodeNdat.cpp
   MctalKcodeValue.cpp
+  MctalMergeManyInputs.cpp
   MctalNps.cpp
   MctalRandoms.cpp
   MctalTallyCBins.cpp
